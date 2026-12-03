@@ -92,10 +92,22 @@ def createRegionNodes(session):
         session.run("CREATE (region"+str(k)+": Region{regionkey: "+str(k)+""
 	    ",name: '"+regions[k]+"'})")
     
+def create_indexes(session):
+    # Q1: filtro por shipdate
+    session.run("CREATE INDEX lineitem_shipdate_index FOR (l: LineItem) ON (l.shipdate);")
+    # Q2: filtro por size (el type es un sufijo y no aprovecha bien un indice)
+    session.run("CREATE INDEX part_size_index FOR (p: Part) ON (p.size);")
+    # Q3: filtro por segmento
+    session.run("CREATE INDEX mktsegment_index FOR (c: Customer) ON (c.mktsegment);")
+    # Q3 y Q4: filtro por orderdate
+    session.run("CREATE INDEX orderdate_index FOR (o: Order) ON (o.orderdate);")
+    # Q4: filtro por region
+    session.run("CREATE INDEX region_name_index FOR (r: Region) ON (r.name);")
 
 def query1(session, date):
     return session.run("""
         MATCH (l: LineItem)
+        USING INDEX l:LineItem(shipdate)
         WHERE l.shipdate <= $date
         WITH l ORDER BY l.returnflag, r.linestatus ASC
         RETURN l.returnflag, l.linestatus, sum(l.extendedprice) as sum_base_price, 
@@ -108,6 +120,7 @@ def query1(session, date):
 def query2(session, size, type, name):
     return session.run("""
         MATCH(p: Part)
+        USING INDEX p:Part(size)
         WHERE p.size = $size AND p.type ENDS WITH $type
 
         MATCH (p)<-[:IS_PART]-(ps: PartSupplier)-[:IS_SUPPLIED]->(s: Supplier)-[:LOCATED_IN]->(n: Nation)-[:BELONGS_TO]->(r:Region {name: $name})
@@ -144,6 +157,7 @@ def query3(session, mktsegment, date1, date2):
 def main():
     session = driver.session()
     createDatabase(session)
+    create_indexes(session)
 
     print("What action do you want to do?\n",
           "[1] Execute query 1\n",
