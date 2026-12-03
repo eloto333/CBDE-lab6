@@ -35,6 +35,30 @@ def query1(session, date):
         avg(l.discount) as avg_disc, count(*) as count_order
     """, {"date": date})
 
+def query2(session, p_size, p_type, r_name):
+    return session.run("""
+            MATCH(p: Part)
+            WHERE p.size = p_size AND p.type ENDS WITH p_type
+
+            MATCH (p)<-[:IS_PART]-(ps: PartSupplier)-[:IS_SUPPLIED]->(s: Supplier)-[:LOCATED_IN]->(n: Nation)-[:BELONGS_TO]->(r:Region {name: ${r_name}})
+            WITH p, MIN(ps.supplycost) AS minCost
+
+            MATCH (ps: PartSupplier)-[:IS_PART]->(p)
+            WHERE ps.supplycost = minCost
+            MATCH (ps)-[:IS_SUPPLIED]->(s:Supplier)-[:LOCATED_IN]->(n:Nation)-[:BELONGS_TO]->(r:Region {name: ${r_name}})
+
+            RETURN s.acctbal AS s_acctbal,
+                    s.name AS s_name,
+                    n.name AS n_name,
+                    p.partkey AS p_partkey,
+                    p.mfgr AS p_mfgr,
+                    s.address AS s_address,
+                    s.phone AS s_phone,
+                    s.comment AS s_comment
+            ORDER BY s_acctbal DESC, n_name ASC, s_name ASC, p_partkey ASC
+        """
+    , {"p_size": p_size, "p_type": p_type, "r_name": r_name})
+
 
 with GraphDatabase.driver(URI, auth=AUTH) as driver:
     session = driver.session()
