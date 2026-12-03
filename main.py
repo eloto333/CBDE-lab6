@@ -26,7 +26,7 @@ def print_friends(driver, name):
 def query1(session, date):
     return session.run("""
         MATCH (l: LineItem)
-        WHERE l.shipdate <= $date
+        WHERE l.shipdate <= ${date}
         WITH l ORDER BY l.returnflag, r.linestatus ASC
         RETURN l.returnflag, l.linestatus, sum(l.extendedprice) as sum_base_price, 
         sum(l.extendedprice * (1 - l.discount)) as sum_disc_price,
