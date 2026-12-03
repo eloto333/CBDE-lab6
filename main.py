@@ -145,6 +145,7 @@ def query2(session, size, type, name):
 def query3(session, mktsegment, date1, date2):
     return session.run("""
         MATCH (c: Customer)-[:ORDERS]->(o: Order)-[:CONTAINS]->(l: LineItem)
+        USING INDEX c:Customer(mktsegment)
         WHERE c.mktsegment = $mktsegment AND o.orderdate < $date1 AND l.shipdate > $date2
         RETURN o.orderkey AS l_orderkey,
             sum(l.extendedprice * (1 - l.discount)) AS revenue,
