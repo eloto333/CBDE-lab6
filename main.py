@@ -26,14 +26,14 @@ def print_friends(driver, name):
 def query1(session, date):
     return session.run("""
         MATCH (l: LineItem)
-        WHERE l.shipdate <= ${date}
+        WHERE l.shipdate <= $date
         WITH l ORDER BY l.returnflag, r.linestatus ASC
         RETURN l.returnflag, l.linestatus, sum(l.extendedprice) as sum_base_price, 
         sum(l.extendedprice * (1 - l.discount)) as sum_disc_price,
         sum(l.extendedprice * (1 - l.discount) * (1 + l.tax)) as sum_charge,
         avg(l.quantity) as avg_qty, avg(l.extendedprice) as avg_price,
         avg(l.discount) as avg_disc, count(*) as count_order
-    """)
+    """, {"date": date})
 
 
 with GraphDatabase.driver(URI, auth=AUTH) as driver:
