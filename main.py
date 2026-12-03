@@ -108,14 +108,14 @@ def query1(session, date):
 def query2(session, size, type, name):
     return session.run("""
         MATCH(p: Part)
-        WHERE p.size = ${size} AND p.type ENDS WITH ${type}
+        WHERE p.size = $size AND p.type ENDS WITH $type
 
-        MATCH (p)<-[:IS_PART]-(ps: PartSupplier)-[:IS_SUPPLIED]->(s: Supplier)-[:LOCATED_IN]->(n: Nation)-[:BELONGS_TO]->(r:Region {name: ${name}})
+        MATCH (p)<-[:IS_PART]-(ps: PartSupplier)-[:IS_SUPPLIED]->(s: Supplier)-[:LOCATED_IN]->(n: Nation)-[:BELONGS_TO]->(r:Region {name: $name})
         WITH p, MIN(ps.supplycost) AS minCost
 
         MATCH (ps: PartSupplier)-[:IS_PART]->(p)
         WHERE ps.supplycost = minCost
-        MATCH (ps)-[:IS_SUPPLIED]->(s:Supplier)-[:LOCATED_IN]->(n:Nation)-[:BELONGS_TO]->(r:Region {name: ${name}})
+        MATCH (ps)-[:IS_SUPPLIED]->(s:Supplier)-[:LOCATED_IN]->(n:Nation)-[:BELONGS_TO]->(r:Region {name: $name})
 
         RETURN s.acctbal AS s_acctbal,
                 s.name AS s_name,
@@ -132,9 +132,11 @@ def query2(session, size, type, name):
 def query3(session, mktsegment, date1, date2):
     return session.run("""
         MATCH (c: Customer)-[:ORDERS]->(o: Order)-[:CONTAINS]->(l: LineItem)
-        WHERE c.mktsegment = ${mktsegment} AND o.orderdate < ${date1} AND l.shipdate > ${date2}
-        WITH l.orderkey, o.orderdate, o.shippriority, sum(l.extendedprice * (1 - l.discount)) AS revenue
-        RETURN l.orderkey AS l_orderkey, revenue, o.orderdate AS o_orderdate, o.shippriority AS o_shippriority
+        WHERE c.mktsegment = $mktsegment AND o.orderdate < $date1 AND l.shipdate > $date2
+        RETURN o.orderkey AS l_orderkey,
+            sum(l.extendedprice * (1 - l.discount)) AS revenue,
+            o.orderdate AS o_orderdate,
+            o.shippriority AS o_shippriority
         ORDER BY revenue DESC, o_orderdate ASC
     """, {"mktsegment": mktsegment, "date1": date1, "date2": date2})
 
