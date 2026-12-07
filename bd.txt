@@ -1,0 +1,84 @@
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:168' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 64, 'linestatus': 'Status fine', 'extendedprice': 42.6, 'discount': 0.02, 'tax': 0.01, 'key': 0, 'shipdate': neo4j.time.Date(2025, 2, 20)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:169' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 34, 'linestatus': 'Status fine', 'extendedprice': 41.51, 'discount': 0.1, 'tax': 0.04, 'key': 1, 'shipdate': neo4j.time.Date(2024, 11, 28)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:170' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 20, 'linestatus': 'Status fine', 'extendedprice': 26.8, 'discount': 0.08, 'tax': 0.04, 'key': 2, 'shipdate': neo4j.time.Date(2024, 11, 28)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:171' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 41, 'linestatus': 'Status fine', 'extendedprice': 8.8, 'discount': 0.04, 'tax': 0.03, 'key': 3, 'shipdate': neo4j.time.Date(2025, 2, 20)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:172' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 51, 'linestatus': 'Status fine', 'extendedprice': 93.45, 'discount': 0.08, 'tax': 0.01, 'key': 4, 'shipdate': neo4j.time.Date(2024, 6, 3)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:173' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 83, 'linestatus': 'Status fine', 'extendedprice': 51.86, 'discount': 0.04, 'tax': 0.01, 'key': 5, 'shipdate': neo4j.time.Date(2024, 11, 28)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:174' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 30, 'linestatus': 'Status fine', 'extendedprice': 53.92, 'discount': 0.08, 'tax': 0.06, 'key': 6, 'shipdate': neo4j.time.Date(2025, 2, 20)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:175' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 80, 'linestatus': 'Status fine', 'extendedprice': 39.43, 'discount': 0.03, 'tax': 0.04, 'key': 7, 'shipdate': neo4j.time.Date(2024, 11, 28)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:176' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 59, 'linestatus': 'Status fine', 'extendedprice': 29.17, 'discount': 0.07, 'tax': 0.01, 'key': 8, 'shipdate': neo4j.time.Date(2023, 3, 10)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:177' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 53, 'linestatus': 'Status fine', 'extendedprice': 70.52, 'discount': 0.01, 'tax': 0.0, 'key': 9, 'shipdate': neo4j.time.Date(2024, 11, 28)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:178' labels=frozenset({'LineItem'}) properties={'returnflag': 'Return fine', 'quantity': 26, 'linestatus': 'Status fine', 'extendedprice': 58.56, 'discount': 0.03, 'tax': 0.01, 'key': 10, 'shipdate': neo4j.time.Date(2024, 6, 3)}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:179' labels=frozenset({'Part'}) properties={'partkey': 0, 'size': 88, 'mfgr': 'Status fine', 'type': 'NICKEL'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:180' labels=frozenset({'Part'}) properties={'partkey': 1, 'size': 14, 'mfgr': 'Status fine', 'type': 'NICKEL'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:181' labels=frozenset({'Part'}) properties={'partkey': 2, 'size': 25, 'mfgr': 'Status fine', 'type': 'NICKEL'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:182' labels=frozenset({'Part'}) properties={'partkey': 3, 'size': 24, 'mfgr': 'Status fine', 'type': 'NICKEL'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:183' labels=frozenset({'Part'}) properties={'partkey': 4, 'size': 13, 'mfgr': 'Status fine', 'type': 'STEEL'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:184' labels=frozenset({'Part'}) properties={'partkey': 5, 'size': 15, 'mfgr': 'Status fine', 'type': 'STEEL'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:185' labels=frozenset({'Part'}) properties={'partkey': 6, 'size': 39, 'mfgr': 'Status fine', 'type': 'STEEL'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:186' labels=frozenset({'Part'}) properties={'partkey': 7, 'size': 10, 'mfgr': 'Status fine', 'type': 'NICKEL'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:187' labels=frozenset({'Part'}) properties={'partkey': 8, 'size': 80, 'mfgr': 'Status fine', 'type': 'BRASS'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:188' labels=frozenset({'Part'}) properties={'partkey': 9, 'size': 58, 'mfgr': 'Status fine', 'type': 'STEEL'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:189' labels=frozenset({'Part'}) properties={'partkey': 10, 'size': 4, 'mfgr': 'Status fine', 'type': 'TIN'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:190' labels=frozenset({'Supplier'}) properties={'address': 'Street85', 'phone': 664611747, 'name': 'Supplier:0', 'comment': 'BAD', 'acctbal': 71.86, 'suppkey': 0}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:191' labels=frozenset({'Supplier'}) properties={'address': 'Street4', 'phone': 663627717, 'name': 'Supplier:1', 'comment': 'NORMAL', 'acctbal': 3.68, 'suppkey': 1}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:192' labels=frozenset({'Supplier'}) properties={'address': 'Street97', 'phone': 653494779, 'name': 'Supplier:2', 'comment': 'BAD', 'acctbal': 77.97, 'suppkey': 2}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:193' labels=frozenset({'Supplier'}) properties={'address': 'Street83', 'phone': 683338850, 'name': 'Supplier:3', 'comment': 'BAD', 'acctbal': 46.43, 'suppkey': 3}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:194' labels=frozenset({'Supplier'}) properties={'address': 'Street200', 'phone': 656566818, 'name': 'Supplier:4', 'comment': 'NORMAL', 'acctbal': 46.21, 'suppkey': 4}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:195' labels=frozenset({'Supplier'}) properties={'address': 'Street79', 'phone': 623171493, 'name': 'Supplier:5', 'comment': 'GOOD', 'acctbal': 62.54, 'suppkey': 5}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:196' labels=frozenset({'Supplier'}) properties={'address': 'Street151', 'phone': 691557941, 'name': 'Supplier:6', 'comment': 'GOOD', 'acctbal': 28.44, 'suppkey': 6}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:197' labels=frozenset({'Supplier'}) properties={'address': 'Street130', 'phone': 694958625, 'name': 'Supplier:7', 'comment': 'NORMAL', 'acctbal': 63.24, 'suppkey': 7}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:198' labels=frozenset({'Supplier'}) properties={'address': 'Street40', 'phone': 634225240, 'name': 'Supplier:8', 'comment': 'GOOD', 'acctbal': 30.1, 'suppkey': 8}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:199' labels=frozenset({'Supplier'}) properties={'address': 'Street76', 'phone': 621353760, 'name': 'Supplier:9', 'comment': 'NORMAL', 'acctbal': 73.56, 'suppkey': 9}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:200' labels=frozenset({'Supplier'}) properties={'address': 'Street23', 'phone': 622515549, 'name': 'Supplier:10', 'comment': 'GOOD', 'acctbal': 89.09, 'suppkey': 10}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:201' labels=frozenset({'PartSupplier'}) properties={'partkey': 0, 'supplycost': 85.41, 'suppkey': 7}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:202' labels=frozenset({'PartSupplier'}) properties={'partkey': 0, 'supplycost': 32.73, 'suppkey': 0}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:203' labels=frozenset({'PartSupplier'}) properties={'partkey': 1, 'supplycost': 19.56, 'suppkey': 10}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:204' labels=frozenset({'PartSupplier'}) properties={'partkey': 1, 'supplycost': 73.11, 'suppkey': 0}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:205' labels=frozenset({'PartSupplier'}) properties={'partkey': 2, 'supplycost': 67.11, 'suppkey': 7}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:206' labels=frozenset({'PartSupplier'}) properties={'partkey': 2, 'supplycost': 59.46, 'suppkey': 1}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:207' labels=frozenset({'PartSupplier'}) properties={'partkey': 3, 'supplycost': 34.28, 'suppkey': 3}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:208' labels=frozenset({'PartSupplier'}) properties={'partkey': 3, 'supplycost': 94.27, 'suppkey': 0}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:209' labels=frozenset({'PartSupplier'}) properties={'partkey': 4, 'supplycost': 25.87, 'suppkey': 4}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:210' labels=frozenset({'PartSupplier'}) properties={'partkey': 4, 'supplycost': 69.99, 'suppkey': 2}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:211' labels=frozenset({'PartSupplier'}) properties={'partkey': 5, 'supplycost': 6.97, 'suppkey': 0}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:212' labels=frozenset({'PartSupplier'}) properties={'partkey': 5, 'supplycost': 11.66, 'suppkey': 6}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:213' labels=frozenset({'PartSupplier'}) properties={'partkey': 6, 'supplycost': 21.46, 'suppkey': 3}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:214' labels=frozenset({'PartSupplier'}) properties={'partkey': 6, 'supplycost': 67.61, 'suppkey': 8}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:215' labels=frozenset({'PartSupplier'}) properties={'partkey': 7, 'supplycost': 81.92, 'suppkey': 2}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:216' labels=frozenset({'PartSupplier'}) properties={'partkey': 7, 'supplycost': 79.79, 'suppkey': 1}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:217' labels=frozenset({'PartSupplier'}) properties={'partkey': 8, 'supplycost': 33.3, 'suppkey': 2}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:218' labels=frozenset({'PartSupplier'}) properties={'partkey': 8, 'supplycost': 55.14, 'suppkey': 10}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:219' labels=frozenset({'PartSupplier'}) properties={'partkey': 9, 'supplycost': 37.68, 'suppkey': 9}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:220' labels=frozenset({'PartSupplier'}) properties={'partkey': 9, 'supplycost': 69.87, 'suppkey': 5}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:221' labels=frozenset({'PartSupplier'}) properties={'partkey': 10, 'supplycost': 34.69, 'suppkey': 6}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:222' labels=frozenset({'PartSupplier'}) properties={'partkey': 10, 'supplycost': 13.78, 'suppkey': 8}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:223' labels=frozenset({'Order'}) properties={'orderkey': 0, 'orderdate': neo4j.time.Date(2024, 11, 28), 'shippriority': 54}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:224' labels=frozenset({'Order'}) properties={'orderkey': 1, 'orderdate': neo4j.time.Date(2024, 1, 15), 'shippriority': 96}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:225' labels=frozenset({'Order'}) properties={'orderkey': 2, 'orderdate': neo4j.time.Date(2024, 1, 15), 'shippriority': 75}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:226' labels=frozenset({'Order'}) properties={'orderkey': 3, 'orderdate': neo4j.time.Date(2024, 1, 15), 'shippriority': 96}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:227' labels=frozenset({'Order'}) properties={'orderkey': 4, 'orderdate': neo4j.time.Date(2024, 11, 28), 'shippriority': 14}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:228' labels=frozenset({'Order'}) properties={'orderkey': 5, 'orderdate': neo4j.time.Date(2023, 3, 10), 'shippriority': 41}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:229' labels=frozenset({'Order'}) properties={'orderkey': 6, 'orderdate': neo4j.time.Date(2024, 1, 15), 'shippriority': 24}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:230' labels=frozenset({'Order'}) properties={'orderkey': 7, 'orderdate': neo4j.time.Date(2024, 11, 28), 'shippriority': 9}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:231' labels=frozenset({'Order'}) properties={'orderkey': 8, 'orderdate': neo4j.time.Date(2024, 11, 28), 'shippriority': 7}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:232' labels=frozenset({'Order'}) properties={'orderkey': 9, 'orderdate': neo4j.time.Date(2024, 11, 28), 'shippriority': 4}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:233' labels=frozenset({'Order'}) properties={'orderkey': 10, 'orderdate': neo4j.time.Date(2024, 11, 28), 'shippriority': 5}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:234' labels=frozenset({'Customer'}) properties={'mktsegment': 'MACHINERY', 'custkey': 0}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:235' labels=frozenset({'Customer'}) properties={'mktsegment': 'MACHINERY', 'custkey': 1}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:236' labels=frozenset({'Customer'}) properties={'mktsegment': 'MACHINERY', 'custkey': 2}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:237' labels=frozenset({'Customer'}) properties={'mktsegment': 'BUILDING', 'custkey': 3}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:238' labels=frozenset({'Customer'}) properties={'mktsegment': 'BUILDING', 'custkey': 4}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:239' labels=frozenset({'Customer'}) properties={'mktsegment': 'AUTOMOBILE', 'custkey': 5}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:240' labels=frozenset({'Customer'}) properties={'mktsegment': 'MACHINERY', 'custkey': 6}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:241' labels=frozenset({'Customer'}) properties={'mktsegment': 'BUILDING', 'custkey': 7}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:242' labels=frozenset({'Customer'}) properties={'mktsegment': 'BUILDING', 'custkey': 8}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:243' labels=frozenset({'Customer'}) properties={'mktsegment': 'BUILDING', 'custkey': 9}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:244' labels=frozenset({'Customer'}) properties={'mktsegment': 'MACHINERY', 'custkey': 10}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:245' labels=frozenset({'Nation'}) properties={'nationkey': 0, 'name': 'SPAIN'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:246' labels=frozenset({'Nation'}) properties={'nationkey': 1, 'name': 'COLOMBIA'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:247' labels=frozenset({'Nation'}) properties={'nationkey': 2, 'name': 'MEXICO'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:248' labels=frozenset({'Nation'}) properties={'nationkey': 3, 'name': 'VENEZUELA'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:249' labels=frozenset({'Nation'}) properties={'nationkey': 4, 'name': 'PERU'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:250' labels=frozenset({'Region'}) properties={'regionkey': 0, 'name': 'EUROPE'}>>
+<Record n=<Node element_id='4:ca70cab2-0092-4f8c-b8a5-f105057870bc:251' labels=frozenset({'Region'}) properties={'regionkey': 1, 'name': 'AMERICA'}>>

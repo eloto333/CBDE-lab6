@@ -1,6 +1,7 @@
 from neo4j import GraphDatabase, RoutingControl, TrustCustomCAs, Result
 import random
 from datetime import date
+import datetime as dt
 
 
 URI = "neo4j+s://839797a5.databases.neo4j.io"
@@ -34,17 +35,18 @@ def createDatabase(session):
     createCustomerNodes(session)
     createNationNodes(session)
     createRegionNodes(session)
+    createRelations(session)
 
 def createLineitemNodes(session):
     for k in key:
-        session.run("CREATE (lineitem"+str(k)+": Lineitem{key: "+str(k)+""
-	    ",extended_price: "+str(round(random.uniform(0,100),2))+""
-	    ",discount: "+str(random.randint(0,50))+""
+        session.run("CREATE (lineitem"+str(k)+": LineItem{key: "+str(k)+""
+	    ",extendedprice: "+str(round(random.uniform(0,100),2))+""
+	    ",discount: "+str(round(random.uniform(0,0.1),2))+""
 	    ",quantity: "+str(random.randint(0,100))+""
-	    ",tax: "+str(random.randint(0,100))+""
+	    ",tax: "+str(round(random.uniform(0,0.08),2))+""
 	    ",linestatus: 'Status fine'"
 	    ",returnflag: 'Return fine'"
-	    ",shipDate: date('"+str(random.choice(dates))+"')})")
+	    ",shipdate: date('"+str(random.choice(dates))+"')})")
 
 def createPartNodes(session):
     for k in key:
@@ -56,7 +58,7 @@ def createPartNodes(session):
 def createSupplierNodes(session):
     for k in key:
         session.run("CREATE (supplier"+str(k)+": Supplier{suppkey: "+str(k)+""
-	    ",adress: 'Street "+str(random.randint(1,200))+"'"
+	    ",address: 'Street"+str(random.randint(1,200))+"'"
 	    ",phone: "+str(random.randint(600000000, 699999999))+""
 	    ",acctbal: "+str(round(random.uniform(0,100),2))+""
 	    ",comment: '"+random.choice(comment)+"'"
@@ -73,7 +75,7 @@ def createPartSuppNodes(session):
 def createOrderNodes(session):
     for k in key:
         session.run("CREATE (order"+str(k)+": Order{orderkey: "+str(k)+""
-	    ",orderDate: date('"+str(random.choice(dates))+"')"
+	    ",orderdate: date('"+str(random.choice(dates))+"')"
 	    ",shippriority: "+str(random.randint(0,100))+"})")
 
 
@@ -93,6 +95,13 @@ def createRegionNodes(session):
 	    ",name: '"+regions[k]+"'})")
     
 def create_indexes(session):
+    # Borrar todos los indices
+    result = session.run("SHOW INDEXES YIELD name")
+    index_names = [record["name"] for record in result]
+    for name in index_names:
+        session.run(f"DROP INDEX {name}")
+    print("Indices eliminados")
+    
     # Q1: filtro por shipdate
     session.run("CREATE INDEX lineitem_shipdate_index FOR (l: LineItem) ON (l.shipdate);")
     # Q2: filtro por size (el type es un sufijo y no aprovecha bien un indice)
@@ -104,12 +113,44 @@ def create_indexes(session):
     # Q4: filtro por region
     session.run("CREATE INDEX region_name_index FOR (r: Region) ON (r.name);")
 
+
+def createRelations(session):
+    #Relación de Nation -> Region
+    for n in range(len(nations)):
+        session.run("MATCH (nation: Nation {nationkey:"+str(n)+"}), (region: Region{regionkey:"+str(random.randint(0, len(regions)-1))+"}) "
+                    "CREATE (nation)-[:BELONGS_TO]->(region)")
+
+    #Relación de Customer -> Nation / Supplier -> Nation
+
+    for k in key:
+        session.run("MATCH (customer: Customer {custkey: "+str(k)+"}), (nation: Nation{nationkey:"+str(random.randint(0, len(nations)-1))+"}) "
+                    "CREATE (customer)-[:LOCATED_IN]->(nation)")
+        session.run("MATCH (supplier: Supplier {suppkey: "+str(k)+"}), (nation: Nation{nationkey:"+str(random.randint(0, len(nations)-1))+"}) "
+                    "CREATE (supplier)-[:LOCATED_IN]->(nation)")
+
+    #Relación de Customer -> Order
+    for k in key:
+        session.run("MATCH (customer: Customer {custkey: "+str(random.choice(key))+"}), (order: Order{orderkey: "+str(k)+"}) "
+                    "CREATE (customer)-[:ORDERS]->(order)")
+
+    #Relación de Order -> Lineitem / PartSupplier -> Lineitem
+    for k in key:
+        session.run("MATCH (order: Order {orderkey: "+str(random.choice(key))+"}), (lineitem: LineItem{key: "+str(k)+"}) "
+                    "CREATE (order)-[:CONTAINS]->(lineitem)")
+        session.run("MATCH (ps: PartSupplier{partkey: "+str(random.choice(key))+"}), (lineitem: LineItem{key: "+str(k)+"}) "
+                    "WITH ps, lineitem LIMIT 1 "
+                    "CREATE (ps)-[:IN_LINEITEM]->(lineitem)")
+
+    #Relación PartSupplier -> Part / PartSuppllier -> Supplier
+    session.run("MATCH (ps: PartSupplier), (part: Part{partkey: ps.partkey}) CREATE (ps)-[:IS_PART]->(part)")
+    session.run("MATCH (ps: PartSupplier), (supplier: Supplier{suppkey: ps.suppkey}) CREATE (ps)-[:IS_SUPPLIED]->(supplier)")
+
 def query1(session, date):
     return session.run("""
         MATCH (l: LineItem)
         USING INDEX l:LineItem(shipdate)
-        WHERE l.shipdate <= $date
-        WITH l ORDER BY l.returnflag, r.linestatus ASC
+        WHERE l.shipdate <= date($date)
+        WITH l ORDER BY l.returnflag, l.linestatus ASC
         RETURN l.returnflag, l.linestatus, sum(l.extendedprice) as sum_base_price, 
         sum(l.extendedprice * (1 - l.discount)) as sum_disc_price,
         sum(l.extendedprice * (1 - l.discount) * (1 + l.tax)) as sum_charge,
@@ -146,7 +187,7 @@ def query3(session, mktsegment, date1, date2):
     return session.run("""
         MATCH (c: Customer)-[:ORDERS]->(o: Order)-[:CONTAINS]->(l: LineItem)
         USING INDEX c:Customer(mktsegment)
-        WHERE c.mktsegment = $mktsegment AND o.orderdate < $date1 AND l.shipdate > $date2
+        WHERE c.mktsegment = $mktsegment AND o.orderdate < date($date1) AND l.shipdate > date($date2)
         RETURN o.orderkey AS l_orderkey,
             sum(l.extendedprice * (1 - l.discount)) AS revenue,
             o.orderdate AS o_orderdate,
@@ -155,109 +196,103 @@ def query3(session, mktsegment, date1, date2):
     """, {"mktsegment": mktsegment, "date1": date1, "date2": date2})
 
 
+
+def query4(session, name, date):
+    return session.run("""
+        MATCH (r:Region {name: $region})<-[:BELONGS_TO]-(n: Nation)
+        MATCH (n)<-[:LOCATED_IN]-(c: Customer)-[:ORDERS]->(o: Order)-[:CONTAINS]->(l: LineItem)
+        WHERE o.orderdate >= date($date) AND o.orderdate < (date($date) + duration({years: 1}))
+        MATCH (l)<-[:IN_LINEITEM]-(:PartSupplier)-[:IS_SUPPLIED]->(:Supplier)-[:LOCATED_IN]->(n)
+        RETURN n.name AS n_name,
+            sum(l.extendedprice * (1 - l.discount)) AS revenue
+        ORDER BY revenue DESC
+    """,{"region":name, "date":date})
+
+# FUNCIONES AUXILIARES PARA GARANTIZAR QUE SE RETORNE UNA FILA CON CADA LLAMADA
+
+def params_q2(session):
+    # Una parte (size, type) que tenga un PartSupplier cuyo Supplier esté en una Region
+    rec = session.run("""
+        MATCH (p:Part)<-[:IS_PART]-(:PartSupplier)-[:IS_SUPPLIED]->(:Supplier)
+              -[:LOCATED_IN]->(:Nation)-[:BELONGS_TO]->(r:Region)
+        RETURN p.size AS size, p.type AS type, r.name AS region
+        LIMIT 1
+    """).single()
+    return rec["size"], rec["type"], rec["region"]
+
+def params_q3(session):
+    # Un segmento que tenga al menos un cliente con pedido y lineitem
+    rec = session.run("""
+        MATCH (c:Customer)-[:ORDERS]->(:Order)-[:CONTAINS]->(:LineItem)
+        RETURN c.mktsegment AS seg
+        LIMIT 1
+    """).single()
+    return rec["seg"]
+
+def params_q4(session):
+    # Una region y un año en los que el cliente y el proveedor comparten nación
+    rec = session.run("""
+        MATCH (r:Region)<-[:BELONGS_TO]-(n:Nation)<-[:LOCATED_IN]-(:Customer)
+              -[:ORDERS]->(o:Order)-[:CONTAINS]->(l:LineItem)
+              <-[:IN_LINEITEM]-(:PartSupplier)-[:IS_SUPPLIED]->(:Supplier)-[:LOCATED_IN]->(n)
+        RETURN r.name AS region, o.orderdate AS d
+        LIMIT 1
+    """).single()
+    return rec["region"], f"{rec['d'].year}-01-01"
+
+# Garantiza que se retorne minimo una instancia para la Q4
+def createGuaranteedPath(session):
+    session.run("""
+        CREATE (c:Customer {custkey: 100, mktsegment: 'BUILDING'}),
+               (o:Order {orderkey: 100, orderdate: date('2024-06-03'), shippriority: 1}),
+               (l:LineItem {key: 100, extendedprice: 50.0, discount: 0.05, quantity: 10,
+                            tax: 0.04, linestatus: 'Status fine', returnflag: 'Return fine',
+                            shipdate: date('2024-11-28')}),
+               (p:Part {partkey: 100, type: 'BRASS', size: 50, mfgr: 'Status fine'}),
+               (s:Supplier {suppkey: 100, address: 'Street1', phone: 600000000,
+                            acctbal: 50.0, comment: 'GOOD', name: 'Supplier:100'}),
+               (ps:PartSupplier {partkey: 100, suppkey: 100, supplycost: 10.0}),
+               (c)-[:ORDERS]->(o)-[:CONTAINS]->(l),
+               (ps)-[:IN_LINEITEM]->(l),
+               (ps)-[:IS_PART]->(p),
+               (ps)-[:IS_SUPPLIED]->(s)
+        WITH c, s
+        MATCH (n:Nation {nationkey: 0})
+        CREATE (c)-[:LOCATED_IN]->(n), (s)-[:LOCATED_IN]->(n)
+    """)
+
+def show(title, result):
+    rows = list(result)
+    print(f"\n{title} -> {len(rows)} filas")
+    for row in rows:
+        print(row)
+
 def main():
     session = driver.session()
     createDatabase(session)
     create_indexes(session)
 
-    print("What action do you want to do?\n",
-          "[1] Execute query 1\n",
-          "[2] Execute query 2\n",
-          "[3] Execute query 3\n",
-          "[4] Execute query 4\n",
-          "[0] See the graph database\n",
-          "[-1] Exit")
+    # Query 1: fecha mayor que todas las shipdate -> entran todos los LineItem
+    print(f"\nQ1 params: date = 2025-02-20")
+    show("Query 1", query1(session, "2025-02-20"))
 
-    op = input("Enter the corresponding number.\n")
-    op = int(op)
+    # Query 2: (size, type, region) que existen seguro
+    size, type_, region = params_q2(session)
+    print(f"\nQ2 params: size={size}, type={type_}, region={region}")
+    show("Query 2", query2(session, size, type_, region))
 
-    while op != -1:
-        if op == 0:
-            for item in session.run('MATCH (n) RETURN n'):
-                print(item)
+    # Query 3: segmento existente; date1 > todas las orderdate, date2 < todas las shipdate
+    seg = params_q3(session)
+    print(f"\nQ3 params: segment={seg}")
+    show("Query 3", query3(session, seg, "2026-01-01", "2000-01-01"))
 
-        elif op == 1:
-            date_param = input("Enter a lineitem shipdate in the format YYYY-mm-dd: ")
-            while not valid_date(date_param):
-                date_param = input("Enter a lineitem shipdate in the format YYYY-mm-dd: ")
+    # Query 4: region y año existentes
+    region, date4 = params_q4(session)
+    print(f"\nQ4 params: region={region}, date={date4}")
+    show("Query 4", query4(session, region, date4))
 
-            q1 = query1(session,
-                        str(dt.datetime.strptime(date_param, "%Y-%m-%d")))
-
-            print("Query 1 results:")
-            for row in q1:
-                print(row)
-
-        elif op == 2:
-            size_param = input("Enter a part size: ")
-            while not size_param.isdigit():
-                size_param = input("Enter a part size: ")
-
-            type_param = input("Enter a part type: ")
-
-            region_param = input("Enter a region name: ")
-
-            q2 = query2(session,
-                        int(size_param),
-                        str(type_param),
-                        str(region_param))
-
-            print("Query 2 results:")
-            for row in q2:
-                print(row)
-
-        elif op == 3:
-            mkt_segment_param = input("Enter a customer mkt_segment: ")
-
-            date1_param = input("Enter an order orderdate in the format YYYY-mm-dd: ")
-            while not valid_date(date1_param):
-                date1_param = input("Enter an order orderdate in the format YYYY-mm-dd: ")
-
-            date2_param = input("Enter a lineitem shipdate in the format YYYY-mm-dd: ")
-            while not valid_date(date2_param):
-                date2_param = input("Enter a lineitem shipdate in the format YYYY-mm-dd: ")
-
-            q3 = query3(session,
-                        str(mkt_segment_param),
-                        str(dt.datetime.strptime(date1_param, "%Y-%m-%d")),
-                        str(dt.datetime.strptime(date2_param, "%Y-%m-%d")))
-
-            print("Query 3 results:")
-            for row in q3:
-                print(row)
-
-        elif op == 4:
-            date = input("Enter an order orderdate in the format YYYY-mm-dd: ")
-            while not valid_date(date):
-                date = input("Enter an order orderdate in the format YYYY-mm-dd: ")
-
-            date_param = dt.datetime.strptime(date, "%Y-%m-%d")
-            date2_param = date_param.replace(date_param.year + 1)
-
-            region_param = input("Enter a region name: ")
-
-            q4 = query4(session,
-                        str(date_param),
-                        str(date2_param),
-                        str(region_param))
-
-            print("Query 4 results:")
-            for row in q4:
-                print(row)
-
-        elif op == -1:
-            break
-
-        print("\nWhat action do you want to do?\n",
-              "[1] Execute query 1\n",
-              "[2] Execute query 2\n",
-              "[3] Execute query 3\n",
-              "[4] Execute query 4\n",
-              "[0] See the graph database\n",
-              "[-1] Exit")
-
-        op = input("Enter the corresponding number.\n")
-        op = int(op)
+    session.close()
+    driver.close()
 
 
 if __name__ == "__main__":
